@@ -1,0 +1,700 @@
+/* ============================================
+   1. VARIABLES
+   Cambiá estos valores y cambia toda la página.
+   Se usan después escribiendo var(--nombre)
+   ============================================ */
+:root {
+  /* --- Verdes --- */
+  --verde-oscuro:  #1e5233;   /* el más profundo */
+  --verde:         #2f7a4d;   /* el principal */
+  --verde-claro:   #4ba36b;   /* para brillos y bordes */
+  --verde-tinte:   #e8f4ec;   /* fondo suave */
+
+  /* --- Roles (lo que usa el resto del archivo) --- */
+  --color-fondo: #ffffff;
+  --color-texto: #14261a;
+  --color-texto-suave: #5c6b60;
+  --color-acento: var(--verde);
+  --color-borde: #dce8e0;
+  --color-tarjeta: #f7fbf8;
+
+  /* --- Sombras --- */
+  --sombra: 0 1px 3px rgba(20, 38, 26, 0.06);
+  --sombra-hover: 0 12px 28px rgba(20, 38, 26, 0.13);
+
+  --ancho-max: 900px;
+  --radio: 10px;
+
+  /* Velocidad de las animaciones. Subilo o bajalo y cambian todas. */
+  --transicion: 0.3s ease;
+}
+
+
+/* ============================================
+   2. RESET Y BASE
+   Saca los márgenes raros que trae el navegador
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+/* Resplandor verde suave arriba de todo.
+   Va detrás del contenido (z-index negativo) y no se puede clickear. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 460px;
+  background: radial-gradient(ellipse 75% 60% at 50% 0%, var(--verde-tinte), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-acento);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Deja aire arriba al saltar a una sección, así el menú
+   pegajoso no tapa el título */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+
+/* ============================================
+   3. LAYOUT
+   .container centra el contenido y le pone un ancho máximo
+   ============================================ */
+.container {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.seccion {
+  padding: 70px 20px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.seccion h2 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+/* Barrita verde debajo de cada título de sección */
+.seccion h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+}
+
+
+/* ============================================
+   4. NAVEGACIÓN
+   ============================================ */
+.site-header {
+  border-bottom: 1px solid var(--color-borde);
+  position: sticky;      /* la barra queda pegada arriba al hacer scroll */
+  top: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);   /* difumina lo que pasa por atrás */
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--verde-oscuro);
+  letter-spacing: -0.02em;
+  transition: transform var(--transicion);
+}
+
+.nav-logo:hover {
+  text-decoration: none;
+  transform: scale(1.08);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  position: relative;    /* necesario para poder ubicar el subrayado */
+}
+
+.nav-links a:hover {
+  color: var(--verde);
+  text-decoration: none;
+}
+
+/* Subrayado que crece de izquierda a derecha al pasar el mouse.
+   scaleX(0) = invisible, scaleX(1) = ancho completo */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transicion);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ============================================
+   5. PRESENTACIÓN (HERO)
+   ============================================ */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.hero-foto {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;      /* la vuelve un círculo */
+  object-fit: cover;       /* recorta la foto sin deformarla */
+  flex-shrink: 0;
+  background: var(--verde-tinte);
+  border: 4px solid #fff;
+  /* Dos sombras: la primera es el anillo verde, la segunda la sombra real */
+  box-shadow: 0 0 0 2px var(--verde-claro), 0 10px 30px rgba(20, 38, 26, 0.14);
+  transition: transform 0.4s ease;
+}
+
+.hero-foto:hover {
+  transform: scale(1.04) rotate(-2deg);
+}
+
+.hero h1 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitulo {
+  color: var(--verde);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.hero-descripcion {
+  color: var(--color-texto-suave);
+  margin-top: 12px;
+}
+
+.hero-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+/* --- Animación de entrada ---
+   El contenido aparece deslizándose apenas al cargar la página */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-foto,
+.hero-texto > * {
+  animation: aparecer 0.7s ease-out both;
+}
+
+/* Cada elemento arranca un toque después que el anterior,
+   para que entren en cascada y no todos de golpe */
+.hero-texto > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-texto > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-texto > *:nth-child(3) { animation-delay: 0.25s; }
+.hero-texto > *:nth-child(4) { animation-delay: 0.35s; }
+
+
+/* ============================================
+   6. BOTONES
+   ============================================ */
+.boton {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform var(--transicion), box-shadow var(--transicion),
+              background var(--transicion), border-color var(--transicion);
+}
+
+.boton:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.boton-primario {
+  background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(47, 122, 77, 0.28);
+}
+
+.boton-primario:hover {
+  box-shadow: 0 8px 22px rgba(47, 122, 77, 0.36);
+}
+
+.boton-secundario {
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.boton-secundario:hover {
+  border-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+  background: var(--verde-tinte);
+}
+
+
+/* ============================================
+   7. GRILLA Y TARJETAS
+   auto-fit hace que las columnas se acomoden solas
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 22px;
+  box-shadow: var(--sombra);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transicion), box-shadow var(--transicion),
+              border-color var(--transicion);
+}
+
+/* Barrita verde que asoma arriba de la tarjeta al pasar el mouse */
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
+  border-color: var(--verde-claro);
+}
+
+.tarjeta:hover::before {
+  transform: scaleX(1);
+}
+
+.tarjeta h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--verde-oscuro);
+}
+
+.lista-skills {
+  list-style: none;
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Puntito verde antes de cada habilidad */
+.lista-skills li {
+  padding: 4px 0 4px 18px;
+  position: relative;
+}
+
+.lista-skills li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+}
+
+
+/* ============================================
+   8. TRAYECTORIA (formación y experiencia)
+   ============================================ */
+
+/* Etiqueta chiquita que separa un grupo del otro.
+   Discreta a propósito: no compite con el <h2> de la sección. */
+.grupo-titulo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--verde);
+  padding-bottom: 8px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Aire entre el grupo de Formación y el de Experiencia.
+   El "+" significa: solo al grupo que viene DESPUÉS de otro,
+   así el primero no queda separado de su título. */
+.grupo + .grupo {
+  margin-top: 44px;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.item {
+  border-left: 2px solid var(--color-borde);
+  padding-left: 24px;
+  position: relative;
+  transition: border-color var(--transicion);
+}
+
+/* El puntito sobre la línea vertical */
+.item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-borde);
+  transition: background var(--transicion), transform var(--transicion);
+}
+
+.item:hover {
+  border-color: var(--verde-claro);
+}
+
+.item:hover::before {
+  background: var(--verde);
+  transform: scale(1.35);
+}
+
+.item-fecha {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.item-titulo {
+  font-size: 1.1rem;
+  margin-top: 4px;
+  color: var(--verde-oscuro);
+}
+
+.item-lugar {
+  color: var(--verde);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+
+/* ============================================
+   9. PROYECTOS
+   ============================================ */
+.tarjeta-proyecto {
+  display: flex;
+  flex-direction: column;
+}
+
+.proyecto-img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: var(--verde-tinte);
+  filter: saturate(0.85);
+  transition: filter 0.4s ease;
+}
+
+.tarjeta-proyecto:hover .proyecto-img {
+  filter: saturate(1.1);
+}
+
+.tarjeta-proyecto p {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  flex-grow: 1;          /* empuja el link siempre al fondo de la tarjeta */
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.tag {
+  font-size: 0.78rem;
+  background: var(--verde-tinte);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 11px;
+  color: var(--verde-oscuro);
+  font-weight: 500;
+  transition: border-color var(--transicion);
+}
+
+.tarjeta-proyecto:hover .tag {
+  border-color: var(--verde-claro);
+}
+
+.link-proyecto {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+
+/* --- Repositorios extras: renglones simples, sin imagen --- */
+
+/* Separa la lista de las tarjetas de arriba */
+.grid + .grupo {
+  margin-top: 48px;
+}
+
+.lista-repos {
+  list-style: none;
+  border-top: 1px solid var(--color-borde);
+}
+
+.lista-repos li {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* El <a> ocupa todo el renglón, así se puede clickear en cualquier lado */
+.lista-repos a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 10px;
+  color: var(--color-texto);
+  border-radius: 6px;
+  transition: background var(--transicion), padding-left var(--transicion);
+}
+
+.lista-repos a:hover {
+  text-decoration: none;
+  background: var(--verde-tinte);
+  padding-left: 16px;      /* el renglón se corre apenas a la derecha */
+}
+
+.lista-repos a:hover .repo-nombre {
+  color: var(--verde-oscuro);
+}
+
+.repo-nombre {
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex-shrink: 0;      /* que el nombre no se corte si el texto es largo */
+  transition: color var(--transicion);
+}
+
+.repo-desc {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* La flecha se dibuja desde el CSS, no hace falta escribirla en el HTML.
+   margin-left: auto la empuja hasta el extremo derecho. */
+.lista-repos a::after {
+  content: "→";
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--color-texto-suave);
+  transition: transform var(--transicion), color var(--transicion);
+}
+
+.lista-repos a:hover::after {
+  transform: translateX(4px);
+  color: var(--verde);
+}
+
+.repos-todos {
+  margin-top: 22px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+
+/* ============================================
+   10. CONTACTO Y PIE
+   ============================================ */
+.lista-contacto {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-contacto a {
+  font-weight: 500;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-borde);
+  background: var(--verde-tinte);
+  padding: 32px 0;
+  text-align: center;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+
+/* ============================================
+   11. APARECER AL HACER SCROLL
+   El JavaScript le pone la clase .revelar a cada sección
+   y le agrega .visible cuando entra en pantalla.
+   ============================================ */
+.revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ============================================
+   12. CELULARES
+   Todo lo de acá adentro se aplica SOLO en pantallas
+   de menos de 600px de ancho
+   ============================================ */
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-botones {
+    justify-content: center;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  /* En pantallas chicas el nombre del repo y su descripción
+     no entran en un renglón, así que van uno abajo del otro */
+  .lista-repos a {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lista-repos a::after {
+    display: none;
+  }
+}
+
+
+/* ============================================
+   13. ACCESIBILIDAD
+   Si la persona configuró su sistema para reducir animaciones
+   (por mareos o preferencia), se las apagamos todas.
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

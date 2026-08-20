@@ -1,0 +1,6 @@
+Poné acá tu CV en PDF con este nombre exacto:
+
+    santiago_gelmetti_cv.pdf
+
+Es el archivo que descarga el botón "Descargar CV" de la página.
+Si le ponés otro nombre, el botón va a dar error 404.

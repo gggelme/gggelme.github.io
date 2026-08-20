@@ -1,0 +1,9 @@
+Poné acá tus imágenes.
+
+Nombres que la página ya está buscando:
+  - foto-perfil.jpg   (tu foto, cuadrada queda mejor)
+  - proyecto-1.jpg    (captura de un proyecto)
+  - proyecto-2.jpg
+
+Si usás otros nombres, cambialos también en index.html.
+Tip: achicá las fotos antes de subirlas (menos de 500 KB) para que cargue rápido.

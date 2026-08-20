@@ -1,0 +1,9 @@
+{
+  // Live Server usa 0.0.0.0 por defecto y en Windows el navegador
+  // no puede abrir esa dirección (ERR_ADDRESS_INVALID).
+  // Con esto abre en 127.0.0.1, que sí funciona.
+  "liveServer.settings.host": "127.0.0.1",
+
+  // Puerto fijo, para que la dirección sea siempre la misma
+  "liveServer.settings.port": 5500
+}
