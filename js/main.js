@@ -5,6 +5,7 @@
      1. Pega el contenido de secciones/ dentro de index.html
      2. Pone el año actual en el pie
      3. Hace que el menú baje suavemente
+     (y además: animación al hacer scroll y carpetas de proyectos)
    ============================================ */
 
 
@@ -113,6 +114,59 @@ function activarAparicion() {
 
 
 /* --------------------------------------------
+   5. CARPETAS DE PROYECTOS
+   Al tocar una carpeta, se muestran solo los proyectos
+   y repos extras cuyo data-carpetas incluye ese nombre.
+   -------------------------------------------- */
+function activarCarpetas() {
+  const botones = document.querySelectorAll(".carpeta");
+  const elementos = document.querySelectorAll("#proyectos [data-carpetas]");
+  const tarjetas = document.querySelectorAll("#proyectos article[data-carpetas]");
+  const grupoExtras = document.querySelector(".grupo-extras");
+
+  // ¿El elemento pertenece a esta carpeta?
+  function esDe(elemento, carpeta) {
+    return elemento.getAttribute("data-carpetas").split(" ").includes(carpeta);
+  }
+
+  function mostrar(carpeta) {
+    botones.forEach(function (boton) {
+      const activa = boton.getAttribute("data-carpeta") === carpeta;
+      boton.classList.toggle("activa", activa);
+      boton.setAttribute("aria-selected", activa);
+    });
+
+    let extrasVisibles = 0;
+
+    elementos.forEach(function (elemento) {
+      const visible = esDe(elemento, carpeta);
+      elemento.hidden = !visible;
+      if (visible && elemento.tagName === "LI") extrasVisibles++;
+    });
+
+    // Si la carpeta no tiene repos extras, ocultamos el título también
+    if (grupoExtras) grupoExtras.hidden = extrasVisibles === 0;
+  }
+
+  botones.forEach(function (boton) {
+    const carpeta = boton.getAttribute("data-carpeta");
+
+    // Numerito con la cantidad de proyectos de esa carpeta
+    const cantidad = Array.from(tarjetas).filter(function (t) { return esDe(t, carpeta); }).length;
+    boton.insertAdjacentHTML("beforeend", ' <span class="carpeta-cuenta">' + cantidad + "</span>");
+
+    boton.addEventListener("click", function () {
+      mostrar(carpeta);
+    });
+  });
+
+  // Al entrar se muestra la carpeta marcada como "activa" en el HTML
+  const inicial = document.querySelector(".carpeta.activa") || botones[0];
+  if (inicial) mostrar(inicial.getAttribute("data-carpeta"));
+}
+
+
+/* --------------------------------------------
    ARRANQUE
    Primero se arma la página, y RECIÉN DESPUÉS se
    configura lo demás. El orden importa: no se le puede
@@ -139,6 +193,7 @@ async function iniciar() {
   ponerAnioActual();
   activarScrollSuave();
   activarAparicion();
+  activarCarpetas();
 }
 
 iniciar();
