@@ -530,6 +530,46 @@ section[id] {
   color: var(--verde);
 }
 
+/* Varios links en la misma tarjeta (GitHub + video) */
+.links-proyecto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* --- Miniatura de YouTube con botón de play encima --- */
+.proyecto-video {
+  position: relative;
+  display: block;
+}
+
+.video-play {
+  position: absolute;
+  top: calc(50% - 8px);          /* 8px = mitad del margin-bottom de la imagen */
+  left: 50%;
+  width: 58px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  transition: background 0.2s;
+}
+
+.video-play::after {             /* el triangulito */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.proyecto-video:hover .video-play {
+  background: #e62117;
+}
+
 
 /* --- Proyecto sin foto todavía: recuadro verde con el nombre --- */
 .proyecto-img-vacia {
