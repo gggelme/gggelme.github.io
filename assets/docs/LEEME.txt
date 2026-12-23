@@ -1,6 +1,12 @@
-Poné acá tu CV en PDF con este nombre exacto:
+Poné acá tu CV en PDF con estos nombres exactos:
 
-    santiago_gelmetti_cv.pdf
+    santiago_gelmetti_cv.pdf      <- versión en español
+    santiago_gelmetti_cv_en.pdf   <- versión en inglés
 
-Es el archivo que descarga el botón "Descargar CV" de la página.
+Son los archivos que descarga el botón "Descargar CV" / "Download CV",
+según el idioma en que esté la página.
 Si le ponés otro nombre, el botón va a dar error 404.
+
+Cuando reemplaces un PDF por uno nuevo, subí el número del final del link
+(?v=1 -> ?v=2) en secciones/inicio.html (español) o secciones/en/inicio.html
+(inglés), así nadie se queda con la versión vieja guardada en su navegador.

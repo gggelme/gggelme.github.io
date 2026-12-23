@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+  CV EN INGLÉS — fuente del PDF assets/docs/santiago_gelmetti_cv_en.pdf
+
+  Para cambiar el CV: editá los textos de acá y volvé a generar el PDF.
+  Para generarlo, en la terminal (Git Bash), parado en la carpeta del proyecto:
+
+    "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new \
+      --no-pdf-header-footer --print-to-pdf="assets/docs/santiago_gelmetti_cv_en.pdf" \
+      "file:///$(pwd)/cv_pdf/cv_en.html"
+
+  (o abrilo en Edge/Chrome -> Imprimir -> Guardar como PDF, sin encabezados ni pies)
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Santiago Gelmetti — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 13mm 0 15mm;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    color: #333;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Encabezado ---------- */
+  .cabecera {
+    display: grid;
+    grid-template-columns: 1.3fr 44mm 1fr;
+    column-gap: 4mm;
+    align-items: center;
+    margin-bottom: 4mm;
+  }
+
+  .nombre {
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 500;
+    font-size: 26pt;
+    white-space: nowrap;
+    line-height: 1.1;
+    color: #111;
+  }
+
+  .puesto {
+    font-size: 15pt;
+    color: #555;
+    margin-top: 2mm;
+  }
+
+  .foto {
+    justify-self: center;
+    width: 42mm;
+    height: 42mm;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .contacto {
+    list-style: none;
+    justify-self: end;
+    font-size: 8.4pt;
+  }
+
+  .contacto li {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    margin: 1.7mm 0;
+  }
+
+  .icono {
+    width: 5mm;
+    height: 5mm;
+    border-radius: 1.2mm;
+    background: #3a3a3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .icono svg { width: 3.2mm; height: 3.2mm; fill: #fff; }
+
+  /* ---------- Secciones ---------- */
+  h2 {
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 10.5pt;
+    color: #222;
+    padding-bottom: 1.2mm;
+    border-bottom: 0.9pt solid #333;
+    margin: 5mm 0 2.4mm;
+  }
+
+  .fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+
+  .derecha { text-align: right; }
+
+  strong { font-weight: 700; color: #333; }
+
+  .fecha { font-style: italic; white-space: nowrap; }
+
+  .columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6mm;
+  }
+
+  ul.puntos { padding-left: 5.5mm; }
+  ul.puntos li { margin: 0.25mm 0; }
+
+  .proyectos li { margin: 0.6mm 0; }
+  .proyectos a strong { color: #333; }
+</style>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div>
+      <h1 class="nombre">Gelmetti Santiago</h1>
+      <p class="puesto">ML Engineer / Data Scientist</p>
+    </div>
+
+    <img class="foto" src="foto_cv.png" alt="">
+
+    <ul class="contacto">
+      <li>
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.4l8 5 8-5V7zm16 2.7-8 5-8-5V17h16z"/></svg></span>
+        <a href="mailto:gelmettisantiago@gmail.com">gelmettisantiago@gmail.com</a>
+      </li>
+      <li>
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+        <a href="tel:+543425415438">+54 342 541 5438</a>
+      </li>
+      <li>
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 0 0-3.3 20.46c.52.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.05.07 1.6 1.08 1.6 1.08.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.66-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.82-.1-.27-.47-1.34.1-2.78 0 0 .88-.28 2.89 1.07a10 10 0 0 1 5.26 0c2-1.35 2.88-1.07 2.88-1.07.58 1.44.21 2.51.1 2.78.68.74 1.09 1.67 1.09 2.82 0 4.02-2.46 4.9-4.8 5.16.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/></svg></span>
+        <a href="https://github.com/gggelme">https://github.com/gggelme</a>
+      </li>
+      <li>
+        <span class="icono"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8zM12 4.04A14 14 0 0 1 13.9 8h-3.8A14 14 0 0 1 12 4.04zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16zm2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.03 8zM12 19.96A14 14 0 0 1 10.1 16h3.8A14 14 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56A15.7 15.7 0 0 0 15.97 16h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4z"/></svg></span>
+        <a href="https://gggelme.github.io/">https://gggelme.github.io/</a>
+      </li>
+    </ul>
+  </header>
+
+  <h2>ABOUT ME</h2>
+  <p>
+    Advanced Artificial Intelligence Engineering student (85% completed) at the Facultad de Ingeniería y
+    Ciencias Hídricas (FICH), also pursuing a Bachelor's in Data Science at the Facultad de Ingeniería
+    Química (FIQ). Specialized in the “Machine Learning and Pattern Recognition” track, with a focus on
+    data science and statistics.
+  </p>
+
+  <h2>EDUCATION</h2>
+  <div class="fila">
+    <div>
+      <strong>Artificial Intelligence Engineering</strong><br>
+      Facultad de Ingeniería y Ciencias Hídricas (2023–present)
+    </div>
+    <div class="derecha">
+      <strong>Construction Technician (technical high school)</strong><br>
+      Escuela Industrial Superior (2017–2022)
+    </div>
+  </div>
+  <p style="margin-top: 1.4mm;"><strong>Languages:</strong> Spanish (native), English (advanced)</p>
+
+  <h2>PROFESSIONAL EXPERIENCE</h2>
+  <div class="fila">
+    <div>
+      <strong>Teaching Assistant — HumAI</strong><br>
+      Maintained and updated the code of the courses offered on the platform, and carried out
+      development tasks.
+    </div>
+    <div class="fecha">July 2025 – January 2026</div>
+  </div>
+
+  <h2>SKILLS</h2>
+  <div class="columnas">
+    <ul class="puntos">
+      <li>Machine Learning pipeline design and modeling</li>
+      <li>Exploratory data analysis: Python and Power BI</li>
+      <li>Relational modeling with SQL</li>
+    </ul>
+    <ul class="puntos">
+      <li>Automation and web scraping with Python</li>
+      <li>Image, video and signal processing</li>
+      <li>Other languages: C++, Assembly</li>
+    </ul>
+  </div>
+
+  <h2>PROJECTS</h2>
+  <ul class="puntos proyectos">
+    <li><a href="https://github.com/gggelme/scouting_project"><strong>Sports scouting:</strong></a>
+      Player recommendation algorithm across different leagues, driven by a plain-text request from the user.</li>
+    <li><a href="https://github.com/gggelme/more_than_a_hackathon_barcelona"><strong>Possession tracking – FC Barcelona Hackathon:</strong></a>
+      Tracking of ball possession and other events throughout a match.</li>
+    <li><a href="https://github.com/gggelme/brewing_company_project"><strong>Brewery optimization:</strong></a>
+      Exploratory data analysis and a predictive pipeline for energy efficiency in the brewing industry.</li>
+    <li><a href="https://github.com/gggelme/Mario-MLP"><strong>Mario Bros MLP:</strong></a>
+      Pipeline that extracts data from the game environment to train a Multilayer Perceptron (MLP) that
+      predicts moves in real time and clears the first level on its own.</li>
+    <li><a href="https://github.com/gggelme/fifa_recognition_project"><strong>FIFA recognition:</strong></a>
+      End-to-end pipeline for automated facial embedding extraction and similarity prediction, matching
+      users' faces with professional football players.</li>
+    <li><a href="https://github.com/gggelme/adaptative-iir-optimization-anc"><strong>Adaptive filters:</strong></a>
+      Metaheuristic approach to adaptive speech signal processing, using genetic algorithms to dynamically
+      optimize the coefficients of an IIR filter and minimize background noise.</li>
+    <li><a href="https://github.com/gggelme/chess_dataset_maker"><strong>Chess Dataset Maker:</strong></a>
+      Computer vision pipeline that processes top-down footage of chessboards in real time to segment the
+      pieces and generate datasets with the game state, used to feed move-prediction models.</li>
+    <li><a href="https://github.com/gggelme/MLP_optimization"><strong>MLP optimizer:</strong></a>
+      Design and development of a multi-objective genetic algorithm for feature selection and number of
+      hyperparameters, maximizing the predictive accuracy of a Multilayer Perceptron (MLP).</li>
+    <li><a href="https://github.com/gggelme/app-proyect"><strong>Institute management app (personal project):</strong></a>
+      PostgreSQL and Python application to manage the records and finances of a private institute.</li>
+    <li><a href="https://github.com/gggelme/geo-project"><strong>GeoGuessr AI:</strong></a>
+      An AI that plays the video game GeoGuessr by estimating the coordinates where an image was taken.</li>
+  </ul>
+
+</body>
+</html>

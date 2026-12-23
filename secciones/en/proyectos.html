@@ -1,0 +1,259 @@
+<!-- PROYECTOS (inglés)
+     Es la copia de secciones/proyectos.html: las instrucciones están allá.
+     Cuando agregues o cambies un proyecto, hacelo en LOS DOS archivos.
+     Los data-carpeta / data-carpetas NO se traducen (son nombres internos).
+-->
+<section id="proyectos" class="seccion container">
+  <h2>Projects</h2>
+
+  <div class="carpetas" role="tablist" aria-label="Project areas">
+    <button class="carpeta activa" role="tab" data-carpeta="deep-learning">Deep Learning</button>
+    <button class="carpeta" role="tab" data-carpeta="vision">Vision</button>
+    <button class="carpeta" role="tab" data-carpeta="optimizacion">Optimization</button>
+    <button class="carpeta" role="tab" data-carpeta="senales">Signals</button>
+    <button class="carpeta" role="tab" data-carpeta="ciencia-datos">Data Science</button>
+    <button class="carpeta" role="tab" data-carpeta="desarrollo">Development</button>
+  </div>
+
+  <div class="grid grid-proyectos">
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="deep-learning">
+      <img src="assets/img/mario.jpg" alt="Mario MLP" class="proyecto-img">
+      <h3>Mario MLP</h3>
+      <p>Neural network trained to complete the first level of Super Mario Bros from different starting scenarios.</p>
+      <div class="tags">
+        <span class="tag">Neural Networks</span>
+      </div>
+      <a href="https://github.com/gggelme/Mario-MLP" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="deep-learning ciencia-datos">
+      <img src="assets/img/cervecera.jpg" alt="Brewery optimization" class="proyecto-img">
+      <h3>Brewery optimization</h3>
+      <p>Next-day forecast of the energy used by a brewery's refrigeration system.</p>
+      <div class="tags">
+        <span class="tag">Feature Engineering</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">EDA</span>
+      </div>
+      <a href="https://github.com/gggelme/brewing_company_project" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="deep-learning ciencia-datos">
+      <a href="https://www.youtube.com/watch?v=u6T8tdm47uY" class="proyecto-video" target="_blank" rel="noopener" aria-label="Watch the project video on YouTube">
+        <img src="assets/img/scouting.jpeg" alt="Football scouting with natural language" class="proyecto-img">
+        <span class="video-play" aria-hidden="true"></span>
+      </a>
+      <h3>Football scouting with natural language</h3>
+      <p>You describe in plain words the player you're looking for and the system returns a ranking of players (StatsBomb data), explaining what it understood from the query and why it recommends each one. It interprets the text with rules and multilingual embeddings.</p>
+      <div class="tags">
+        <span class="tag">Embeddings</span>
+        <span class="tag">NLP</span>
+      </div>
+      <div class="links-proyecto">
+        <a href="https://github.com/gggelme/scouting_project" class="link-proyecto" target="_blank" rel="noopener">
+          View on GitHub →
+        </a>
+        <a href="https://www.youtube.com/watch?v=u6T8tdm47uY" class="link-proyecto" target="_blank" rel="noopener">
+          Watch video ▶
+        </a>
+      </div>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="deep-learning vision">
+      <img src="assets/img/geoguessr.jpg" alt="GeoGuessr AI" class="proyecto-img">
+      <h3>GeoGuessr AI</h3>
+      <p>Model that estimates where in the world a picture was taken from what can be seen in it.</p>
+      <div class="tags">
+        <span class="tag">Deep Learning</span>
+        <span class="tag">Computer Vision</span>
+      </div>
+      <a href="https://github.com/gggelme/geo-project" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="deep-learning vision">
+      <img src="assets/img/fifa.jpg" alt="Fifa Recognition" class="proyecto-img">
+      <h3>Fifa Recognition</h3>
+      <p>Model that compares the facial embedding of a profile photo with those of the football players in FIFA.</p>
+      <div class="tags">
+        <span class="tag">DeepFace</span>
+        <span class="tag">Embeddings</span>
+      </div>
+      <a href="https://github.com/gggelme/fifa_recognition_project" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="vision">
+      <img src="assets/img/chess.jpg" alt="Chess tracker" class="proyecto-img">
+      <h3>Chess tracker</h3>
+      <p>Chess study tool. Real-time simulation and analysis with Stockfish to learn and improve at the game.</p>
+      <div class="tags">
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Image Processing</span>
+      </div>
+      <a href="https://github.com/gggelme/chess_dataset_maker" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="vision">
+      <img src="assets/img/match.jpg" alt="More Than A Hack — FC Barcelona" class="proyecto-img">
+      <h3>More Than A Hack — FC Barcelona</h3>
+      <p>Solution for the FC Barcelona hackathon: frame-by-frame ball possession labelling from the match tracking data and video, with referee detection using YOLO.</p>
+      <div class="tags">
+        <span class="tag">YOLO</span>
+        <span class="tag">Tracking</span>
+        <span class="tag">Hackathon</span>
+      </div>
+      <a href="https://github.com/gggelme/more_than_a_hackathon_barcelona" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="optimizacion">
+      <img src="assets/img/neural_network.jpg" alt="MLP Optimization" class="proyecto-img">
+      <h3>MLP Optimization</h3>
+      <p>Optimization of a neural network's architecture according to its number of parameters, using genetic algorithms.</p>
+      <div class="tags">
+        <span class="tag">Metaheuristics</span>
+        <span class="tag">Neural Networks</span>
+      </div>
+      <a href="https://github.com/gggelme/MLP_optimization" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="optimizacion senales">
+      <img src="assets/img/noise.jpeg" alt="Noise Reduction" class="proyecto-img">
+      <h3>Noise Reduction</h3>
+      <p>Genetic algorithms that optimize filters to clean audio signals with different types of noise.</p>
+      <div class="tags">
+        <span class="tag">Signal Processing</span>
+        <span class="tag">Metaheuristics</span>
+      </div>
+      <a href="https://github.com/gggelme/adaptative-iir-optimization-anc" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="senales">
+      <img src="assets/img/kalman.jpg" alt="Hard Iron and Soft Iron reduction" class="proyecto-img">
+      <h3>Hard Iron and Soft Iron reduction</h3>
+      <p>Reduction of hard-iron and soft-iron distortion in magnetometer readings using least squares and Kalman filters with PCA.</p>
+      <div class="tags">
+        <span class="tag">Kalman Filter</span>
+        <span class="tag">Least Squares</span>
+      </div>
+      <a href="https://github.com/gggelme/Estimacion_tp" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="ciencia-datos">
+      <div class="proyecto-img proyecto-img-vacia">Proyecto Fulbo</div>
+      <h3>Proyecto Fulbo</h3>
+      <p>Scraping of a football statistics website to build my own database and analyze it.</p>
+      <div class="tags">
+        <span class="tag">Web Scraping</span>
+        <span class="tag">Python</span>
+      </div>
+      <a href="https://github.com/gggelme/proyecto-fulbo" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="ciencia-datos optimizacion">
+      <img src="assets/img/astronomia.jpg" alt="Astro classifier" class="proyecto-img">
+      <h3>Astro classifier</h3>
+      <p>Classification of celestial bodies with a Bayesian classifier. Exploratory data analysis and hypothesis testing.</p>
+      <div class="tags">
+        <span class="tag">Statistical Inference</span>
+        <span class="tag">Bayesian Statistics</span>
+        <span class="tag">EDA</span>
+      </div>
+      <a href="https://github.com/gggelme/astro_project" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+    <article class="tarjeta tarjeta-proyecto" data-carpetas="desarrollo">
+      <div class="proyecto-img proyecto-img-vacia">Irupé App</div>
+      <h3>Irupé App — Institute management</h3>
+      <p>App to run an educational institute: students, teachers, classes and schedules, enrollments, fees and payments. A Flutter mobile app connected to a REST API with a PostgreSQL database, plus a desktop panel to start the server.</p>
+      <div class="tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">REST API</span>
+      </div>
+      <a href="https://github.com/gggelme/app-proyect" class="link-proyecto" target="_blank" rel="noopener">
+        View on GitHub →
+      </a>
+    </article>
+
+  </div>
+
+  <div class="grupo grupo-extras">
+    <h3 class="grupo-titulo">More repositories</h3>
+
+    <ul class="lista-repos">
+
+      <li data-carpetas="deep-learning">
+        <a href="https://github.com/gggelme/pytorch_redes_ii" target="_blank" rel="noopener">
+          <span class="repo-nombre">PyTorch</span>
+          <span class="repo-desc">Neural networks implemented in PyTorch.</span>
+        </a>
+      </li>
+
+      <li data-carpetas="deep-learning">
+        <a href="https://github.com/gggelme/redes_neuronales" target="_blank" rel="noopener">
+          <span class="repo-nombre">Neural networks 1</span>
+          <span class="repo-desc">Built from scratch in Python.</span>
+        </a>
+      </li>
+
+      <li data-carpetas="optimizacion">
+        <a href="https://github.com/gggelme/scripts" target="_blank" rel="noopener">
+          <span class="repo-nombre">Machine learning (scripts)</span>
+          <span class="repo-desc">Python implementations of algorithms.</span>
+        </a>
+      </li>
+
+      <li data-carpetas="vision">
+        <a href="https://github.com/gggelme/procesamiento_de_imagenes" target="_blank" rel="noopener">
+          <span class="repo-nombre">Image processing</span>
+          <span class="repo-desc">Mostly OpenCV.</span>
+        </a>
+      </li>
+
+      <li data-carpetas="vision">
+        <a href="https://github.com/gggelme/vision_practica" target="_blank" rel="noopener">
+          <span class="repo-nombre">Vision</span>
+          <span class="repo-desc">Computer vision exercises.</span>
+        </a>
+      </li>
+
+      <li data-carpetas="senales">
+        <a href="https://github.com/gggelme/estimacion_filtrado_prediccion" target="_blank" rel="noopener">
+          <span class="repo-nombre">Estimation, filtering and prediction</span>
+          <span class="repo-desc">Coursework exercises.</span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+  <p class="repos-todos">
+    <a href="https://github.com/gggelme" target="_blank" rel="noopener">
+      See all my repositories on GitHub →
+    </a>
+  </p>
+
+</section>

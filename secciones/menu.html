@@ -1,13 +1,21 @@
-<!-- BARRA DE NAVEGACIÓN -->
+<!-- BARRA DE NAVEGACIÓN
+     Los botones ES / EN cambian el idioma. La versión en inglés de cada
+     sección está en secciones/en/ con el mismo nombre de archivo. -->
 <header class="site-header">
   <nav class="nav container">
     <a href="#inicio" class="nav-logo">SG</a>
-    <ul class="nav-links">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
-      <li><a href="#trayectoria">Trayectoria</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
+    <div class="nav-derecha">
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="idiomas" role="group" aria-label="Idioma">
+        <button type="button" class="idioma" data-idioma="es" lang="es">ES</button>
+        <button type="button" class="idioma" data-idioma="en" lang="en">EN</button>
+      </div>
+    </div>
   </nav>
 </header>

@@ -198,6 +198,51 @@ section[id] {
   transform-origin: left;
 }
 
+/* Lado derecho de la barra: links + selector de idioma */
+.nav-derecha {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* --- Selector de idioma ES / EN (una "pastilla" con dos mitades) --- */
+.idiomas {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.idioma {
+  border: none;
+  background: transparent;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+.idioma:hover {
+  color: var(--verde);
+}
+
+.idioma.activo {
+  background: var(--verde);
+  color: #fff;
+}
+
+.idioma:focus-visible {
+  outline: 2px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
 
 /* ============================================
    5. PRESENTACIÓN (HERO)
@@ -800,6 +845,11 @@ section[id] {
   .nav-links {
     gap: 16px;
     justify-content: center;
+  }
+
+  .nav-derecha {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .hero h1 {

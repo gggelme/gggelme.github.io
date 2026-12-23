@@ -2,7 +2,8 @@
    JavaScript de la página
 
    Hace tres cosas:
-     1. Pega el contenido de secciones/ dentro de index.html
+     1. Pega el contenido de secciones/ (o secciones/en/, en inglés)
+        dentro de index.html
      2. Pone el año actual en el pie
      3. Hace que el menú baje suavemente
      (y además: animación al hacer scroll y carpetas de proyectos)
@@ -10,9 +11,84 @@
 
 
 /* --------------------------------------------
+   0. IDIOMA (español / inglés)
+   Las secciones en inglés están en secciones/en/,
+   con el mismo nombre de archivo que en español.
+
+   ¿Qué idioma se muestra al entrar?
+     1. El que la persona eligió la última vez con ES/EN
+        (el navegador lo recuerda en localStorage).
+     2. Si nunca eligió: el idioma de su navegador.
+        Español -> español. Cualquier otro -> inglés.
+   -------------------------------------------- */
+const TEXTOS = {
+  es: {
+    titulo: "Santiago Gelmetti — Currículum",
+    descripcion: "Currículum y portfolio de Santiago Gelmetti."
+  },
+  en: {
+    titulo: "Santiago Gelmetti — Resume",
+    descripcion: "Resume and portfolio of Santiago Gelmetti."
+  }
+};
+
+function idiomaInicial() {
+  let guardado = null;
+  try {
+    guardado = localStorage.getItem("idioma");
+  } catch (e) {
+    // Algunos navegadores en modo privado no dejan usar localStorage
+  }
+  if (guardado === "es" || guardado === "en") return guardado;
+
+  const delNavegador = navigator.languages || [navigator.language || ""];
+  return String(delNavegador[0] || "").toLowerCase().startsWith("es") ? "es" : "en";
+}
+
+let idioma = idiomaInicial();
+
+// "secciones/inicio.html" -> "secciones/en/inicio.html" si está en inglés
+function rutaSegunIdioma(archivo) {
+  return idioma === "en" ? archivo.replace("secciones/", "secciones/en/") : archivo;
+}
+
+// Marca cuál de los dos botones (ES / EN) está activo
+function marcarIdioma() {
+  document.querySelectorAll("[data-idioma]").forEach(function (boton) {
+    const activo = boton.getAttribute("data-idioma") === idioma;
+    boton.classList.toggle("activo", activo);
+    boton.setAttribute("aria-pressed", activo);
+  });
+}
+
+async function cambiarIdioma(nuevo) {
+  if (nuevo === idioma) return;
+  idioma = nuevo;
+  try {
+    localStorage.setItem("idioma", nuevo);
+  } catch (e) {}
+
+  // Se vuelve a armar la página sin recargarla, quedándose en el
+  // mismo lugar y con la misma carpeta de proyectos abierta.
+  const posicion = window.scrollY;
+  const carpetaAbierta = document.querySelector(".carpeta.activa");
+  await armarPagina(carpetaAbierta ? carpetaAbierta.getAttribute("data-carpeta") : null);
+  window.scrollTo(0, posicion);
+}
+
+// Un solo "escuchador" para toda la página: sirve aunque el menú
+// se vuelva a cargar al cambiar de idioma.
+document.addEventListener("click", function (evento) {
+  const boton = evento.target.closest("[data-idioma]");
+  if (boton) cambiarIdioma(boton.getAttribute("data-idioma"));
+});
+
+
+/* --------------------------------------------
    1. ARMAR LA PÁGINA
    Busca todos los <div data-incluir="..."> y los
-   reemplaza por el contenido de ese archivo.
+   reemplaza por el contenido de ese archivo
+   (o de su versión en inglés).
    -------------------------------------------- */
 async function incluirSecciones() {
   const huecos = document.querySelectorAll("[data-incluir]");
@@ -20,7 +96,7 @@ async function incluirSecciones() {
   // Promise.all = pedir todos los archivos al mismo tiempo, no de a uno
   await Promise.all(
     Array.from(huecos).map(async function (hueco) {
-      const archivo = hueco.getAttribute("data-incluir");
+      const archivo = rutaSegunIdioma(hueco.getAttribute("data-incluir"));
 
       try {
         const respuesta = await fetch(archivo);
@@ -118,7 +194,7 @@ function activarAparicion() {
    Al tocar una carpeta, se muestran solo los proyectos
    y repos extras cuyo data-carpetas incluye ese nombre.
    -------------------------------------------- */
-function activarCarpetas() {
+function activarCarpetas(carpetaInicial) {
   const botones = document.querySelectorAll(".carpeta");
   const elementos = document.querySelectorAll("#proyectos [data-carpetas]");
   const tarjetas = document.querySelectorAll("#proyectos article[data-carpetas]");
@@ -161,6 +237,11 @@ function activarCarpetas() {
   });
 
   // Al entrar se muestra la carpeta marcada como "activa" en el HTML
+  // (o la que estaba abierta antes de cambiar de idioma)
+  if (carpetaInicial) {
+    mostrar(carpetaInicial);
+    return;
+  }
   const inicial = document.querySelector(".carpeta.activa") || botones[0];
   if (inicial) mostrar(inicial.getAttribute("data-carpeta"));
 }
@@ -188,12 +269,23 @@ async function iniciar() {
     return;
   }
 
+  await armarPagina();
+}
+
+// Se usa al entrar y cada vez que se cambia de idioma
+async function armarPagina(carpetaInicial) {
+  document.documentElement.lang = idioma;
+  document.title = TEXTOS[idioma].titulo;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", TEXTOS[idioma].descripcion);
+
   await incluirSecciones();
 
   ponerAnioActual();
   activarScrollSuave();
   activarAparicion();
-  activarCarpetas();
+  activarCarpetas(carpetaInicial);
+  marcarIdioma();
 }
 
 iniciar();
